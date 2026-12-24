@@ -1,0 +1,4 @@
+-r src/requirements.txt
+boto3==1.45.8
+moto[dynamodb,s3,sqs,ssm]==5.2.7
+pytest==9.2.0

@@ -1,0 +1,752 @@
+[
+  {
+    "id": "beh-01",
+    "type": "behavioral",
+    "role": "any",
+    "level": "any",
+    "text": {
+      "es": "Cuéntame de una vez que un proyecto se retrasó. ¿Qué hiciste tú y cómo terminó?",
+      "en": "Tell me about a time a project was late. What did you do, and how did it end?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cuál fue tu parte específica?",
+        "¿Qué resultado tuvo, con un dato si lo tienes?"
+      ],
+      "en": [
+        "What was your specific part?",
+        "What was the result, with a number if you have one?"
+      ]
+    },
+    "hint": {
+      "es": "Ordena tu respuesta en situación, tarea, acción y resultado.",
+      "en": "Order your answer as situation, task, action and result."
+    },
+    "rubric": "Strong: names the cause, an action the caller owned (scope, communication, plan) and a result. Weak: blames others or gives no result."
+  },
+  {
+    "id": "beh-02",
+    "type": "behavioral",
+    "role": "any",
+    "level": "any",
+    "text": {
+      "es": "Háblame de un desacuerdo técnico con alguien de tu equipo. ¿Cómo lo resolvieron?",
+      "en": "Tell me about a technical disagreement with a teammate. How did you resolve it?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué argumento de la otra persona te pareció válido?",
+        "¿Qué cambiarías hoy de cómo lo manejaste?"
+      ],
+      "en": [
+        "Which argument from the other person was valid?",
+        "What would you change today about how you handled it?"
+      ]
+    },
+    "hint": {
+      "es": "Explica los dos puntos de vista antes de contar la decisión.",
+      "en": "Explain both points of view before you tell the decision."
+    },
+    "rubric": "Strong: presents both sides fairly, uses data or a test to decide, keeps the relationship. Weak: only says they were right."
+  },
+  {
+    "id": "beh-03",
+    "type": "behavioral",
+    "role": "any",
+    "level": "any",
+    "text": {
+      "es": "Cuéntame de un error tuyo que llegó a producción. ¿Qué pasó después?",
+      "en": "Tell me about a mistake of yours that reached production. What happened next?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cómo te enteraste del error?",
+        "¿Qué cambió para que no volviera a pasar?"
+      ],
+      "en": [
+        "How did you find out about the mistake?",
+        "What changed so it would not happen again?"
+      ]
+    },
+    "hint": {
+      "es": "Incluye qué cambiaste después para prevenirlo.",
+      "en": "Include what you changed afterwards to prevent it."
+    },
+    "rubric": "Strong: takes ownership, explains impact, mitigation and prevention (test, alert, process). Weak: denies errors or stops at the fix."
+  },
+  {
+    "id": "beh-04",
+    "type": "behavioral",
+    "role": "any",
+    "level": "any",
+    "text": {
+      "es": "Describe una ocasión en la que tuviste que aprender una tecnología en poco tiempo. ¿Cómo lo hiciste?",
+      "en": "Describe a time you had to learn a technology quickly. How did you do it?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cómo supiste que ya sabías lo suficiente?",
+        "¿Qué fue lo más difícil?"
+      ],
+      "en": [
+        "How did you know you had learned enough?",
+        "What was the hardest part?"
+      ]
+    },
+    "hint": {
+      "es": "Cuenta tu método paso a paso, no solo el nombre de la tecnología.",
+      "en": "Tell your method step by step, not only the name of the technology."
+    },
+    "rubric": "Strong: a concrete method (small prototype, docs, mentor), a deadline and what was delivered. Weak: a generic 'I watched videos'."
+  },
+  {
+    "id": "beh-05",
+    "type": "behavioral",
+    "role": "any",
+    "level": "any",
+    "text": {
+      "es": "Cuéntame de una vez que ayudaste a un compañero que estaba atorado. ¿Qué hiciste?",
+      "en": "Tell me about a time you helped a teammate who was stuck. What did you do?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cómo evitaste resolverlo tú por completo?",
+        "¿Qué pudo hacer esa persona después?"
+      ],
+      "en": [
+        "How did you avoid solving it all yourself?",
+        "What could that person do afterwards?"
+      ]
+    },
+    "hint": {
+      "es": "Piensa en cómo le ayudaste a pensar, no solo en la solución.",
+      "en": "Think about how you helped them reason, not only about the solution."
+    },
+    "rubric": "Strong: listens first, guides instead of taking over, shows the effect on the teammate. Weak: only describes the technical fix."
+  },
+  {
+    "id": "beh-06",
+    "type": "behavioral",
+    "role": "any",
+    "level": "any",
+    "text": {
+      "es": "Háblame de una retroalimentación difícil que recibiste. ¿Qué hiciste con ella?",
+      "en": "Tell me about difficult feedback you received. What did you do with it?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cuál fue tu primera reacción?",
+        "¿Cómo comprobaste que mejoraste?"
+      ],
+      "en": [
+        "What was your first reaction?",
+        "How did you check that you improved?"
+      ]
+    },
+    "hint": {
+      "es": "Muestra el cambio concreto que hiciste después.",
+      "en": "Show the concrete change you made afterwards."
+    },
+    "rubric": "Strong: real feedback, honest reaction, a specific change and evidence of it. Weak: a disguised compliment such as 'I work too much'."
+  },
+  {
+    "id": "beh-07",
+    "type": "behavioral",
+    "role": "any",
+    "level": "any",
+    "text": {
+      "es": "Cuéntame de una vez que tuviste muchas tareas urgentes al mismo tiempo. ¿Cómo decidiste qué hacer primero?",
+      "en": "Tell me about a time you had many urgent tasks at once. How did you decide what to do first?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿A quién le avisaste de lo que se iba a retrasar?",
+        "¿Qué criterio usaste?"
+      ],
+      "en": [
+        "Who did you tell about the work that would be late?",
+        "Which criterion did you use?"
+      ]
+    },
+    "hint": {
+      "es": "Menciona el criterio con el que ordenaste las tareas.",
+      "en": "Mention the criterion you used to order the tasks."
+    },
+    "rubric": "Strong: explicit criterion (impact, risk, dependency), communicates trade-offs, gives the outcome. Weak: 'I worked more hours'."
+  },
+  {
+    "id": "beh-08",
+    "type": "behavioral",
+    "role": "any",
+    "level": "any",
+    "text": {
+      "es": "Describe un proyecto del que estés orgulloso. ¿Cuál fue tu contribución?",
+      "en": "Describe a project you are proud of. What was your contribution?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cómo supiste que el proyecto funcionó?",
+        "¿Qué decisión tomaste tú?"
+      ],
+      "en": [
+        "How did you know the project worked?",
+        "Which decision did you make?"
+      ]
+    },
+    "hint": {
+      "es": "Separa lo que hizo el equipo de lo que hiciste tú.",
+      "en": "Separate what the team did from what you did."
+    },
+    "rubric": "Strong: clear context, separates 'I' from 'we', and gives a measurable or observable effect. Weak: a list of tools."
+  },
+  {
+    "id": "beh-09",
+    "type": "behavioral",
+    "role": "any",
+    "level": "any",
+    "text": {
+      "es": "Cuéntame de una vez que te pidieron algo con requisitos poco claros. ¿Qué hiciste?",
+      "en": "Tell me about a time you got a request with unclear requirements. What did you do?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué preguntas hiciste primero?",
+        "¿Qué supuesto resultó falso?"
+      ],
+      "en": [
+        "Which questions did you ask first?",
+        "Which assumption turned out to be false?"
+      ]
+    },
+    "hint": {
+      "es": "Habla de cómo redujiste la duda antes de escribir código.",
+      "en": "Talk about how you reduced the doubt before you wrote code."
+    },
+    "rubric": "Strong: asks targeted questions, writes assumptions, validates early with a small delivery. Weak: waits, or builds without checking."
+  },
+  {
+    "id": "beh-10",
+    "type": "behavioral",
+    "role": "any",
+    "level": "any",
+    "text": {
+      "es": "Háblame de una vez que propusiste una mejora que nadie te pidió. ¿Cómo la llevaste a cabo?",
+      "en": "Tell me about a time you proposed an improvement nobody asked for. How did you carry it out?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cómo convenciste a los demás?",
+        "¿Qué impacto tuvo?"
+      ],
+      "en": [
+        "How did you convince the others?",
+        "What impact did it have?"
+      ]
+    },
+    "hint": {
+      "es": "Explica primero el problema que viste y a quién afectaba.",
+      "en": "First explain the problem you saw and who it affected."
+    },
+    "rubric": "Strong: identifies a real cost, gets support, delivers and measures. Weak: an idea that was never carried out, with no lesson."
+  },
+  {
+    "id": "fe-junior-01",
+    "type": "technical",
+    "role": "frontend",
+    "level": "junior",
+    "text": {
+      "es": "¿Qué diferencia hay entre let, const y var en JavaScript?",
+      "en": "What is the difference between let, const and var in JavaScript?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Se puede modificar un objeto declarado con const?",
+        "¿Qué significa que var tenga alcance de función?"
+      ],
+      "en": [
+        "Can you change an object declared with const?",
+        "What does it mean that var has function scope?"
+      ]
+    },
+    "hint": {
+      "es": "Piensa en dos cosas: el alcance y si se puede reasignar.",
+      "en": "Think about two things: the scope, and whether you can reassign it."
+    },
+    "rubric": "Block scope for let/const, function scope and hoisting for var; const blocks reassignment, not mutation. Bonus: temporal dead zone."
+  },
+  {
+    "id": "fe-junior-02",
+    "type": "technical",
+    "role": "frontend",
+    "level": "junior",
+    "text": {
+      "es": "¿Qué pasa desde que escribes una dirección en el navegador hasta que ves la página?",
+      "en": "What happens from the moment you type an address in the browser until you see the page?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué hace el navegador con el HTML y el CSS?",
+        "¿Qué puede bloquear que la página se muestre?"
+      ],
+      "en": [
+        "What does the browser do with the HTML and the CSS?",
+        "What can block the page from showing?"
+      ]
+    },
+    "hint": {
+      "es": "Divide la respuesta en red y en renderizado.",
+      "en": "Split the answer into network and rendering."
+    },
+    "rubric": "DNS, TCP/TLS, HTTP request/response, HTML parse to DOM, CSSOM, render tree, layout, paint. Mentions blocking scripts or styles."
+  },
+  {
+    "id": "fe-mid-01",
+    "type": "technical",
+    "role": "frontend",
+    "level": "mid",
+    "text": {
+      "es": "En React, ¿qué causa que un componente se vuelva a renderizar y cómo evitas renders innecesarios?",
+      "en": "In React, what makes a component render again, and how do you avoid unnecessary renders?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cuándo no vale la pena memorizar?",
+        "¿Cómo encontrarías el componente lento?"
+      ],
+      "en": [
+        "When is memoization not worth it?",
+        "How would you find the slow component?"
+      ]
+    },
+    "hint": {
+      "es": "Piensa en estado, props, contexto y en el componente padre.",
+      "en": "Think about state, props, context and the parent component."
+    },
+    "rubric": "State, parent render, context. Fixes: move state down, split context, stable references, memo with measurement by the profiler."
+  },
+  {
+    "id": "fe-mid-02",
+    "type": "technical",
+    "role": "frontend",
+    "level": "mid",
+    "text": {
+      "es": "Una página tarda mucho en mostrar su contenido principal. ¿Cómo investigas y qué mejoras primero?",
+      "en": "A page takes long to show its main content. How do you investigate, and what do you improve first?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué métrica usarías para medirlo?",
+        "¿Cómo confirmas que mejoró con usuarios reales?"
+      ],
+      "en": [
+        "Which metric would you use to measure it?",
+        "How do you confirm it improved for real users?"
+      ]
+    },
+    "hint": {
+      "es": "Mide primero; luego revisa imágenes, JavaScript y tiempo del servidor.",
+      "en": "Measure first; then check images, JavaScript and server time."
+    },
+    "rubric": "Measures LCP and TTFB, finds the LCP element, then images, critical CSS, JS splitting, caching, SSR. Field data over lab data."
+  },
+  {
+    "id": "fe-senior-01",
+    "type": "technical",
+    "role": "frontend",
+    "level": "senior",
+    "text": {
+      "es": "¿Cómo decidirías entre renderizado en servidor, generación estática y renderizado en cliente para un producto nuevo?",
+      "en": "How would you decide between server rendering, static generation and client rendering for a new product?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cómo cambia tu decisión si el contenido es personalizado?",
+        "¿Qué costo operativo agrega cada opción?"
+      ],
+      "en": [
+        "How does your decision change if the content is personalized?",
+        "Which operating cost does each option add?"
+      ]
+    },
+    "hint": {
+      "es": "Compara frescura del contenido, buscadores, velocidad y costo.",
+      "en": "Compare content freshness, search engines, speed and cost."
+    },
+    "rubric": "Trade-offs by content freshness, SEO, personalization, TTFB, cost and team; accepts mixing per route. Weak: one answer for all cases."
+  },
+  {
+    "id": "fe-senior-02",
+    "type": "technical",
+    "role": "frontend",
+    "level": "senior",
+    "text": {
+      "es": "Varios equipos trabajan en el mismo frontend y se estorban. ¿Qué propones para organizar el código y las entregas?",
+      "en": "Several teams work on the same frontend and block each other. What do you propose to organize the code and the releases?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cuándo no usarías microfrontends?",
+        "¿Cómo mantienes consistente la interfaz?"
+      ],
+      "en": [
+        "When would you not use micro frontends?",
+        "How do you keep the interface consistent?"
+      ]
+    },
+    "hint": {
+      "es": "Empieza por los límites entre equipos, antes que por la herramienta.",
+      "en": "Start with the boundaries between teams, before the tool."
+    },
+    "rubric": "Domain boundaries, ownership, monorepo or modular monolith first, design system, independent deploys only if needed, costs of micro frontends."
+  },
+  {
+    "id": "fe-mid-03",
+    "type": "technical",
+    "role": "frontend",
+    "level": "mid",
+    "text": {
+      "es": "¿Cómo harías accesible una ventana modal para alguien que usa teclado o lector de pantalla?",
+      "en": "How would you make a modal dialog accessible for someone who uses a keyboard or a screen reader?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿A dónde va el foco cuando se cierra?",
+        "¿Cómo lo probarías?"
+      ],
+      "en": [
+        "Where does the focus go when it closes?",
+        "How would you test it?"
+      ]
+    },
+    "hint": {
+      "es": "Sigue el foco: al abrir, mientras está abierta y al cerrar.",
+      "en": "Follow the focus: when it opens, while it is open and when it closes."
+    },
+    "rubric": "Native dialog or role=dialog with a label, focus moves in, is trapped and returns, Escape closes, background inert, test by keyboard and reader."
+  },
+  {
+    "id": "be-junior-01",
+    "type": "technical",
+    "role": "backend",
+    "level": "junior",
+    "text": {
+      "es": "¿Qué diferencia hay entre los métodos GET, POST, PUT y DELETE en una API?",
+      "en": "What is the difference between the GET, POST, PUT and DELETE methods in an API?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué significa que una operación sea idempotente?",
+        "¿Qué código de respuesta usarías al crear algo?"
+      ],
+      "en": [
+        "What does it mean that an operation is idempotent?",
+        "Which status code would you return when you create something?"
+      ]
+    },
+    "hint": {
+      "es": "Piensa qué pasa si envías la misma petición dos veces.",
+      "en": "Think about what happens if you send the same request twice."
+    },
+    "rubric": "Read, create, replace, delete; GET is safe; GET/PUT/DELETE idempotent, POST not. Bonus: 200/201/204/404 and PATCH."
+  },
+  {
+    "id": "be-junior-02",
+    "type": "technical",
+    "role": "backend",
+    "level": "junior",
+    "text": {
+      "es": "¿Para qué sirve un índice en una base de datos y qué desventaja tiene?",
+      "en": "What is an index in a database for, and what is its disadvantage?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿En qué columna pondrías uno y por qué?",
+        "¿Cómo sabes si una consulta usa el índice?"
+      ],
+      "en": [
+        "On which column would you put one, and why?",
+        "How do you know if a query uses the index?"
+      ]
+    },
+    "hint": {
+      "es": "Compáralo con el índice de un libro que cambia todos los días.",
+      "en": "Compare it with the index of a book that changes every day."
+    },
+    "rubric": "Faster lookups by avoiding a full scan; costs storage and slower writes. Bonus: selectivity, EXPLAIN, composite index order."
+  },
+  {
+    "id": "be-mid-01",
+    "type": "technical",
+    "role": "backend",
+    "level": "mid",
+    "text": {
+      "es": "Un endpoint de pagos puede recibir la misma petición dos veces. ¿Cómo evitas cobrar doble?",
+      "en": "A payments endpoint can receive the same request twice. How do you avoid charging twice?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Dónde guardas la llave y por cuánto tiempo?",
+        "¿Qué pasa si las dos peticiones llegan al mismo tiempo?"
+      ],
+      "en": [
+        "Where do you store the key, and for how long?",
+        "What happens if both requests arrive at the same time?"
+      ]
+    },
+    "hint": {
+      "es": "Piensa en un identificador único que manda el cliente.",
+      "en": "Think about a unique identifier sent by the client."
+    },
+    "rubric": "Idempotency key with a unique constraint or conditional write, stores the result, handles concurrency and the provider's own key."
+  },
+  {
+    "id": "be-mid-02",
+    "type": "technical",
+    "role": "backend",
+    "level": "mid",
+    "text": {
+      "es": "Una consulta que era rápida ahora tarda varios segundos. ¿Cómo encuentras la causa?",
+      "en": "A query that was fast now takes several seconds. How do you find the cause?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué buscas en el plan de ejecución?",
+        "¿Qué harías si el índice ya existe?"
+      ],
+      "en": [
+        "What do you look for in the execution plan?",
+        "What would you do if the index already exists?"
+      ]
+    },
+    "hint": {
+      "es": "Empieza por el plan de ejecución y por lo que cambió.",
+      "en": "Start with the execution plan and with what changed."
+    },
+    "rubric": "Execution plan, data growth, missing or unused index, stale statistics, locks, N+1, then a measured fix. Weak: 'add cache' first."
+  },
+  {
+    "id": "be-senior-01",
+    "type": "technical",
+    "role": "backend",
+    "level": "senior",
+    "text": {
+      "es": "¿Cómo dividirías un monolito que ya le cuesta trabajo a varios equipos?",
+      "en": "How would you split a monolith that already slows down several teams?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cómo sabes que no deberías dividirlo?",
+        "¿Cómo mueves los datos sin detener el servicio?"
+      ],
+      "en": [
+        "How do you know that you should not split it?",
+        "How do you move the data without stopping the service?"
+      ]
+    },
+    "hint": {
+      "es": "Identifica primero los límites del negocio y extrae una sola parte.",
+      "en": "First identify the business boundaries, and extract only one part."
+    },
+    "rubric": "Reasons first, bounded contexts, modular monolith, strangler pattern, data ownership, events or outbox, observability, operating cost."
+  },
+  {
+    "id": "be-senior-02",
+    "type": "technical",
+    "role": "backend",
+    "level": "senior",
+    "text": {
+      "es": "Diseña un sistema que envíe millones de notificaciones al día. ¿Cuáles son las piezas principales?",
+      "en": "Design a system that sends millions of notifications per day. What are the main parts?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué pasa si el proveedor de correo falla una hora?",
+        "¿Cómo evitas enviar dos veces la misma?"
+      ],
+      "en": [
+        "What happens if the email provider fails for one hour?",
+        "How do you avoid sending the same one twice?"
+      ]
+    },
+    "hint": {
+      "es": "Piensa en colas, reintentos y preferencias del usuario.",
+      "en": "Think about queues, retries and user preferences."
+    },
+    "rubric": "Intake API, queue per channel, workers, retries with backoff, dead letters, idempotency, rate limits, preferences, priority, metrics."
+  },
+  {
+    "id": "be-mid-03",
+    "type": "technical",
+    "role": "backend",
+    "level": "mid",
+    "text": {
+      "es": "¿Cuándo usarías una cola de mensajes en lugar de una llamada directa entre servicios?",
+      "en": "When would you use a message queue instead of a direct call between services?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué haces con un mensaje que siempre falla?",
+        "¿Qué pierdes al usar la cola?"
+      ],
+      "en": [
+        "What do you do with a message that always fails?",
+        "What do you lose when you use the queue?"
+      ]
+    },
+    "hint": {
+      "es": "Pregúntate si quien llama necesita la respuesta en ese momento.",
+      "en": "Ask yourself if the caller needs the answer at that moment."
+    },
+    "rubric": "Decoupling, load smoothing, retries; costs: eventual consistency, duplicates, ordering, observability. Mentions dead letters and idempotency."
+  },
+  {
+    "id": "da-junior-01",
+    "type": "technical",
+    "role": "data-ai",
+    "level": "junior",
+    "text": {
+      "es": "¿Qué es el sobreajuste en un modelo y cómo lo detectas?",
+      "en": "What is overfitting in a model, and how do you detect it?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué harías para reducirlo?",
+        "¿Por qué separas datos de prueba?"
+      ],
+      "en": [
+        "What would you do to reduce it?",
+        "Why do you set test data apart?"
+      ]
+    },
+    "hint": {
+      "es": "Compara el resultado en entrenamiento con el de datos nuevos.",
+      "en": "Compare the result on training data with the result on new data."
+    },
+    "rubric": "Learns noise; large gap between train and validation. Fixes: more data, regularization, simpler model, early stopping, cross-validation."
+  },
+  {
+    "id": "da-junior-02",
+    "type": "technical",
+    "role": "data-ai",
+    "level": "junior",
+    "text": {
+      "es": "Tienes una tabla con datos faltantes y duplicados. ¿Qué haces antes de analizarla?",
+      "en": "You have a table with missing and duplicated data. What do you do before you analyze it?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cuándo borrarías las filas con datos faltantes?",
+        "¿Cómo decides cuál duplicado conservar?"
+      ],
+      "en": [
+        "When would you delete rows with missing data?",
+        "How do you decide which duplicate to keep?"
+      ]
+    },
+    "hint": {
+      "es": "Antes de corregir, averigua por qué faltan los datos.",
+      "en": "Before you fix it, find out why the data is missing."
+    },
+    "rubric": "Profiles the data, finds the cause, defines a key for duplicates, chooses drop or impute with a reason, documents the change."
+  },
+  {
+    "id": "da-mid-01",
+    "type": "technical",
+    "role": "data-ai",
+    "level": "mid",
+    "text": {
+      "es": "¿Cómo funciona un sistema de generación aumentada con recuperación y dónde suele fallar?",
+      "en": "How does a retrieval augmented generation system work, and where does it usually fail?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cómo medirías la parte de recuperación por separado?",
+        "¿Cómo eliges el tamaño de los fragmentos?"
+      ],
+      "en": [
+        "How would you measure the retrieval part on its own?",
+        "How do you choose the size of the chunks?"
+      ]
+    },
+    "hint": {
+      "es": "Sepáralo en dos partes: encontrar el contexto y generar la respuesta.",
+      "en": "Split it in two parts: finding the context and generating the answer."
+    },
+    "rubric": "Chunk, embed, index, retrieve, rerank, generate with sources. Failures: poor retrieval, chunking, stale data, ungrounded answers. Separate evals."
+  },
+  {
+    "id": "da-mid-02",
+    "type": "technical",
+    "role": "data-ai",
+    "level": "mid",
+    "text": {
+      "es": "Un modelo de fraude tiene noventa y nueve por ciento de exactitud. ¿Por qué eso puede ser un mal resultado?",
+      "en": "A fraud model has ninety-nine percent accuracy. Why can that be a bad result?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué métrica usarías en su lugar?",
+        "¿Cómo eliges el umbral de decisión?"
+      ],
+      "en": [
+        "Which metric would you use instead?",
+        "How do you choose the decision threshold?"
+      ]
+    },
+    "hint": {
+      "es": "Piensa cuántos casos de fraude hay por cada mil operaciones.",
+      "en": "Think how many fraud cases there are per one thousand operations."
+    },
+    "rubric": "Class imbalance: predicting 'no fraud' gets 99%. Precision, recall, PR AUC, cost of errors, threshold by business cost."
+  },
+  {
+    "id": "da-senior-01",
+    "type": "technical",
+    "role": "data-ai",
+    "level": "senior",
+    "text": {
+      "es": "¿Cómo pondrías en producción una función con un modelo de lenguaje y cómo sabrías que sigue funcionando bien?",
+      "en": "How would you put a feature with a language model in production, and how would you know it still works well?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Qué harías si el proveedor cambia el modelo?",
+        "¿Cómo controlas el costo y la latencia?"
+      ],
+      "en": [
+        "What would you do if the provider changes the model?",
+        "How do you control cost and latency?"
+      ]
+    },
+    "hint": {
+      "es": "Piensa en evaluaciones antes de publicar y en señales después.",
+      "en": "Think about evaluations before release and signals after it."
+    },
+    "rubric": "Offline eval set, versioned prompts, staged release, monitoring of quality, cost and latency, guardrails, fallback, human review, feedback loop."
+  },
+  {
+    "id": "da-senior-02",
+    "type": "technical",
+    "role": "data-ai",
+    "level": "senior",
+    "text": {
+      "es": "Las predicciones de un modelo empeoraron tres meses después de publicarlo. ¿Cómo lo investigas?",
+      "en": "The predictions of a model got worse three months after release. How do you investigate it?"
+    },
+    "follow_ups": {
+      "es": [
+        "¿Cómo distingues un cambio en los datos de un error en el proceso?",
+        "¿Cuándo volverías a entrenar?"
+      ],
+      "en": [
+        "How do you tell a change in the data from a bug in the pipeline?",
+        "When would you train it again?"
+      ]
+    },
+    "hint": {
+      "es": "Revisa primero los datos de entrada, antes de tocar el modelo.",
+      "en": "Check the input data first, before you touch the model."
+    },
+    "rubric": "Confirms the metric, checks pipeline changes, data drift vs concept drift, segments, label delay, then retrain with validation and alerts."
+  }
+]

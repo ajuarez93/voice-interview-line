@@ -1,0 +1,233 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Voice interview line - Twilio Conversation Relay, WebSocket API and Claude
+
+Parameters:
+  SmsFromNumber:
+    Type: String
+    Description: Twilio number that sends the report SMS, in E.164 format
+    AllowedPattern: ^\+[1-9]\d{6,14}$
+  SsmPrefix:
+    Type: String
+    Default: /voice-interview-line
+  KillSwitch:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: "true closes the line: callers hear a message and the call ends"
+  CallsPerNumber:
+    Type: Number
+    Default: 3
+  CallsPerDay:
+    Type: Number
+    Default: 100
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    CodeUri: src/
+    MemorySize: 512
+    Timeout: 10
+    LoggingConfig:
+      LogGroup: !Ref LogGroup
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref CallsTable
+        TIMER_QUEUE_URL: !Ref TimerQueue
+        POSTCALL_QUEUE_URL: !Ref PostcallQueue
+        REPORT_BUCKET: !Ref ReportBucket
+        REPORT_DAYS: "7"
+        SSM_PREFIX: !Ref SsmPrefix
+        SMS_FROM: !Ref SmsFromNumber
+        KILL_SWITCH: !Ref KillSwitch
+        CALLS_PER_NUMBER: !Ref CallsPerNumber
+        CALLS_PER_DAY: !Ref CallsPerDay
+        MAX_CALL_SECONDS: "600"
+        SILENCE_SECONDS: "8"
+        FIRST_TOKEN_SECONDS: "2.5"
+        LLM_PROVIDER: anthropic
+        CONVERSATION_MODEL: claude-haiku-5-5
+        EVALUATION_MODEL: claude-sonnet-5-6
+        WS_URL: !Sub wss://${WebSocketApi}.execute-api.${AWS::Region}.amazonaws.com/prod
+        WS_ENDPOINT: !Sub https://${WebSocketApi}.execute-api.${AWS::Region}.amazonaws.com/prod
+
+Resources:
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      RetentionInDays: 14
+
+  # Data ------------------------------------------------------------------
+  CallsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: pk, AttributeType: S}]
+      KeySchema: [{AttributeName: pk, KeyType: HASH}]
+      TimeToLiveSpecification: {AttributeName: ttl, Enabled: true}
+      SSESpecification: {SSEEnabled: true}
+
+  ReportBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      LifecycleConfiguration:
+        Rules: [{Id: expire, Status: Enabled, ExpirationInDays: 30}]
+
+  TimerQueue:
+    Type: AWS::SQS::Queue
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      VisibilityTimeout: 60
+      MessageRetentionPeriod: 1200
+
+  PostcallQueue:
+    Type: AWS::SQS::Queue
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      VisibilityTimeout: 1800
+      RedrivePolicy: {deadLetterTargetArn: !GetAtt PostcallDeadLetters.Arn, maxReceiveCount: 3}
+
+  PostcallDeadLetters:
+    Type: AWS::SQS::Queue
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      MessageRetentionPeriod: 1209600
+
+  # WebSocket API ---------------------------------------------------------
+  WebSocketApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub ${AWS::StackName}-relay
+      ProtocolType: WEBSOCKET
+      RouteSelectionExpression: $request.body.type
+
+  WebSocketIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref WebSocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${WebSocketFunction.Arn}/invocations
+
+  ConnectRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref WebSocketApi, RouteKey: $connect, Target: !Sub "integrations/${WebSocketIntegration}"}
+  DefaultRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref WebSocketApi, RouteKey: $default, Target: !Sub "integrations/${WebSocketIntegration}"}
+  DisconnectRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref WebSocketApi, RouteKey: $disconnect, Target: !Sub "integrations/${WebSocketIntegration}"}
+
+  WebSocketStage:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: [ConnectRoute, DefaultRoute, DisconnectRoute]
+    Properties:
+      ApiId: !Ref WebSocketApi
+      StageName: prod
+      AutoDeploy: true
+
+  WebSocketPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref WebSocketFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/*
+
+  # Functions -------------------------------------------------------------
+  VoiceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.voice.handler
+      FunctionUrlConfig: {AuthType: NONE}  # the handler validates X-Twilio-Signature
+      Policies:
+        - Statement:
+            - {Effect: Allow, Action: [dynamodb:PutItem, dynamodb:UpdateItem], Resource: !GetAtt CallsTable.Arn}
+            - Effect: Allow
+              Action: ssm:GetParameter
+              Resource:
+                - !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SsmPrefix}/twilio-auth-token
+                - !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SsmPrefix}/phone-hash-salt
+
+  WebSocketFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.ws.handler
+      MemorySize: 1024
+      Timeout: 29
+      Policies:
+        - Statement:
+            - {Effect: Allow, Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem], Resource: !GetAtt CallsTable.Arn}
+            - {Effect: Allow, Action: sqs:SendMessage, Resource: [!GetAtt TimerQueue.Arn, !GetAtt PostcallQueue.Arn]}
+            - Effect: Allow
+              Action: execute-api:ManageConnections
+              Resource: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/prod/POST/@connections/*
+            - Effect: Allow
+              Action: ssm:GetParameter
+              Resource:
+                - !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SsmPrefix}/twilio-auth-token
+                - !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SsmPrefix}/anthropic-api-key
+
+  TimerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.timer.handler
+      Events:
+        Timers: {Type: SQS, Properties: {Queue: !GetAtt TimerQueue.Arn, BatchSize: 1}}
+      Policies:
+        - Statement:
+            - {Effect: Allow, Action: [dynamodb:GetItem, dynamodb:UpdateItem], Resource: !GetAtt CallsTable.Arn}
+            - {Effect: Allow, Action: sqs:SendMessage, Resource: !GetAtt TimerQueue.Arn}
+            - Effect: Allow
+              Action: execute-api:ManageConnections
+              Resource: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/prod/POST/@connections/*
+
+  PostcallFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.postcall.handler
+      Timeout: 300
+      Environment:
+        Variables:
+          REPORT_BASE_URL: !GetAtt ReportFunctionUrl.FunctionUrl
+      Events:
+        Calls: {Type: SQS, Properties: {Queue: !GetAtt PostcallQueue.Arn, BatchSize: 1}}
+      Policies:
+        - Statement:
+            - {Effect: Allow, Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem], Resource: !GetAtt CallsTable.Arn}
+            - {Effect: Allow, Action: s3:PutObject, Resource: !Sub "${ReportBucket.Arn}/reports/*"}
+            - Effect: Allow
+              Action: ssm:GetParameter
+              Resource:
+                - !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SsmPrefix}/twilio-account-sid
+                - !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SsmPrefix}/twilio-auth-token
+                - !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SsmPrefix}/anthropic-api-key
+
+  ReportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.report_link.handler
+      FunctionUrlConfig: {AuthType: NONE}  # the random token in the path is the credential
+      Policies:
+        - Statement:
+            - {Effect: Allow, Action: dynamodb:GetItem, Resource: !GetAtt CallsTable.Arn}
+            - {Effect: Allow, Action: s3:GetObject, Resource: !Sub "${ReportBucket.Arn}/reports/*"}
+
+Outputs:
+  VoiceWebhookUrl:
+    Description: Set this as the "A call comes in" webhook (HTTP POST) of the Twilio number
+    Value: !GetAtt VoiceFunctionUrl.FunctionUrl
+  WebSocketUrl:
+    Value: !Sub wss://${WebSocketApi}.execute-api.${AWS::Region}.amazonaws.com/prod

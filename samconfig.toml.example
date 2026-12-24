@@ -1,0 +1,16 @@
+# Copy to samconfig.toml (ignored by git) and change the values. No secrets here: they live in SSM.
+version = 1.0
+
+[default.global.parameters]
+stack_name = "voice-interview-line"
+region = "us-east-1"
+# profile = "your-aws-profile"
+
+[default.validate.parameters]
+lint = true
+
+[default.deploy.parameters]
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true
+resolve_s3 = true
+parameter_overrides = "SmsFromNumber=+1XXXXXXXXXX KillSwitch=false CallsPerNumber=3 CallsPerDay=100"
