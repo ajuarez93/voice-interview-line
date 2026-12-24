@@ -2,9 +2,9 @@
 
 > Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 
-A phone line where Latin American developers practice a short technical interview with an AI interviewer, in Spanish or English, and can change language in the middle of the call. Made by Código Guerrero for the Twilio Voice AI Hackathon, Track 1: The Voice AI Agent.
+A phone line where Latin American developers practice a short technical interview with an AI interviewer, in Spanish or English, and can change language in the middle of the call. Started by Código Guerrero as an entry for the Twilio Voice AI Hackathon (Track 1: The Voice AI Agent). It was not submitted: the project is published as a complete, tested reference implementation instead.
 
-**Status:** built and tested locally with fakes. It has not been deployed or tested with a real call yet.
+**Status:** built and tested locally with fakes (57 tests, `sam build` and `sam validate` pass). There is no live deployment and no phone number: Conversation Relay needs a paid Twilio account, and this project runs without one. See [What it takes to turn it on](#what-it-takes-to-turn-it-on).
 
 ## What a call is like
 
@@ -44,7 +44,9 @@ sam validate --lint
 
 `latency.py` measures the time that the app adds with a simulated model. It is not the latency of a real call.
 
-## Deploy
+## What it takes to turn it on
+
+Nothing here is deployed. To run it for real you need a paid Twilio account (Conversation Relay is not available on trial accounts), an AWS account, and a Claude API key. Expected cost at list prices: about USD 0.27 per 3-minute call, most of it Conversation Relay.
 
 1. In Twilio, accept the Predictive and Generative AI/ML Features Addendum (Voice settings) and buy a number with voice and SMS. Complete the SMS registration that the number needs, and enable the SMS destination countries.
 2. Create four `SecureString` parameters in SSM Parameter Store, in `us-east-1`:
